@@ -37,6 +37,7 @@ export interface ProgressiveBlurViewProps {
    * - 'blurredTopClearBottom': Blur starts at top, clear at bottom
    * - 'blurredBottomClearTop': Blur starts at bottom, clear at top
    * - 'blurredCenterClearTopAndBottom': Blur peaks at center, clear at both edges
+   * - 'blurredLeftAndRightClearCenter': Blur at the left and right edges, clear center (macOS, Windows)
    *
    * @default 'blurredTopClearBottom'
    */

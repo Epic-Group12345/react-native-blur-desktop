@@ -27,7 +27,10 @@ export type BlurType =
 export type ProgressiveBlurDirection =
   | 'blurredTopClearBottom'
   | 'blurredBottomClearTop'
-  | 'blurredCenterClearTopAndBottom';
+  | 'blurredCenterClearTopAndBottom'
+  // TUGEN (macOS, Windows): blur at the left and right edges, clear center — horizontal counterpart of
+  // blurredCenterClearTopAndBottom's mask inverted; startOffset is the clear half-width of the center
+  | 'blurredLeftAndRightClearCenter';
 
 export interface NativeProps extends ViewProps {
   blurAmount?: CodegenTypes.WithDefault<CodegenTypes.Double, 20.0>;
