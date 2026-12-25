@@ -9,8 +9,8 @@
 - Тег upstream: `v5.0.0` (`package.json` → `"version": "5.0.0"`)
 - Коммит upstream: `1e2680f8ac8504905d109c96489c5373fd602543` (`chore: release 5.0.0`, `git rev-parse v5.0.0^{commit}`;
   сам тег `v5.0.0` аннотированный, его объект — `0c5a29444f9f9ae9db83678d37985ee2dcb97e5a`)
-- Ветка форка: `tugen-desktop`
-- Тег форка: `v5.0.0-tugen-desktop.1` (легковесный, на HEAD ветки `tugen-desktop`)
+- Ветка форка: `desktop`
+- Тег форка: `v5.0.0-desktop.1` (легковесный, на HEAD ветки `desktop`)
 
 Remote `origin` у этого репозитория не настроен намеренно: upstream переименован в `upstream`,
 чтобы не запушить случайно. Репозиторий форка на GitHub нужно создать отдельно и добавить как
@@ -18,7 +18,7 @@ Remote `origin` у этого репозитория не настроен на�
 
 ## TUGEN-изменения
 
-Коммит `TUGEN: macOS port and horizontal progressive blur direction` (ветка `tugen-desktop`):
+Коммит `TUGEN: macOS port and horizontal progressive blur direction` (ветка `desktop`):
 
 1. **Порт ProgressiveBlurView на macOS** (`macos/ReactNativeProgressiveBlurView.{h,mm}`,
    `macos/ReactNativeBlurPassthroughViews.mm`, `ReactNativeBlur.podspec`, `package.json`).
@@ -65,11 +65,11 @@ GaussianBlur → `CompositionMaskBrush`) лежит в самом лаунчер
 ## Как перебазировать на новый upstream
 
 ```bash
-cd forks/tugen-react-native-blur-desktop
+cd forks/blur-desktop
 git fetch upstream --tags
 # проверить, что в новом теге действительно ожидаемая версия
 git show vX.Y.Z:package.json | grep '"version"'
-git checkout tugen-desktop
+git checkout desktop
 git rebase vX.Y.Z
 ```
 
@@ -79,4 +79,4 @@ git rebase vX.Y.Z
 `node_modules/@sbaiahmed1/react-native-blur/...`, применять с `-p4`). После ребаза проверить,
 что сгенерированные файлы `lib/` (после `yarn build` / bob) содержат новое направление
 `blurredLeftAndRightClearCenter` и что macOS-файлы на месте, затем поставить новый тег
-`vX.Y.Z-tugen-desktop.1` на HEAD ветки `tugen-desktop`.
+`vX.Y.Z-desktop.1` на HEAD ветки `desktop`.
