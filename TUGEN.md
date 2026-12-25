@@ -65,7 +65,7 @@ GaussianBlur → `CompositionMaskBrush`) лежит в самом лаунчер
 ## Как перебазировать на новый upstream
 
 ```bash
-cd forks/blur-desktop
+cd forks/react-native-blur-desktop
 git fetch upstream --tags
 # проверить, что в новом теге действительно ожидаемая версия
 git show vX.Y.Z:package.json | grep '"version"'
